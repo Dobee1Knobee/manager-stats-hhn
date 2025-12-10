@@ -1,0 +1,12 @@
+node_modules
+frontend/node_modules
+frontend/.next
+.git
+.gitignore
+*.md
+.env
+.env.local
+.DS_Store
+.vscode
+*.log
+# credentials.json НУЖЕН в Docker, не игнорируем его!

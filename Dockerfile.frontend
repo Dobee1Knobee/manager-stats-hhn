@@ -1,0 +1,27 @@
+FROM node:18
+
+WORKDIR /app
+
+# Копируем package.json и устанавливаем зависимости
+COPY frontend/package*.json ./
+RUN npm install --production=false
+
+# Копируем файлы фронтенда
+COPY frontend/ ./
+
+# Собираем Next.js в export режиме (создаёт папку out/)
+RUN npm run build
+
+# Устанавливаем простой веб-сервер для статики
+RUN npm install -g serve
+
+# Открываем порт
+EXPOSE 8080
+
+# Переменные окружения
+ENV NODE_ENV=production
+ENV PORT=8080
+
+# Запускаем сервер для статики из папки out (используем PORT из env)
+CMD sh -c 'serve -s out -l ${PORT:-8080}'
+

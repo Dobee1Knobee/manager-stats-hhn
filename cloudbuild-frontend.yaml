@@ -1,0 +1,14 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.frontend', '-t', 'gcr.io/${PROJECT_ID}/manager-stats-frontend', '.']
+images:
+  - 'gcr.io/${PROJECT_ID}/manager-stats-frontend'
+
+
+
+
+
+
+
+
+
